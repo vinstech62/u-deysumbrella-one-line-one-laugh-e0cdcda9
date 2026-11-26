@@ -22,6 +22,10 @@ def main() -> None:
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
     os.chmod("/output/entry.txt", 0o644)
+    # Verify what actually landed on disk: exactly one line, same text.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == text + "\n", "written entry does not match the line"
 
 
 if __name__ == "__main__":
